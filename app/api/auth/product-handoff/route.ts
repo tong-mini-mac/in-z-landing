@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isDemoAdminEmail } from "@/lib/demo-access";
 import { listAtlasEntitlements } from "@/lib/atlas-commerce";
+import { hasUnlimitedProductGrant } from "@/lib/product-grants";
 import {
   ADMIN_LAUNCHER_PRODUCT_IDS,
   DEMO_HUB_PRODUCT_IDS,
@@ -72,6 +73,7 @@ export async function POST(request: Request) {
     const allowedProducts = Array.isArray(body.allowedProducts)
       ? body.allowedProducts.map((id) => normalizeProductId(String(id)))
       : [];
+    const productGrant = hasUnlimitedProductGrant(email, productId);
     const fromDemo = String(body.source || "") === "demo";
     const handoffPath = sanitizeHandoffPath(body.path);
     const handoffHash = sanitizeHandoffHash(body.hash);
@@ -88,6 +90,7 @@ export async function POST(request: Request) {
     if (
       !fromDemo &&
       !unlimited &&
+      !productGrant &&
       role === "trial" &&
       allowedProducts.length > 0
     ) {
@@ -108,7 +111,7 @@ export async function POST(request: Request) {
     }
 
     let pkg: "unlimited" | "complimentary" | "standard" = "standard";
-    if (unlimited || role === "admin") pkg = "unlimited";
+    if (unlimited || role === "admin" || productGrant) pkg = "unlimited";
     else if (role === "trial" || body.kind === "complimentary" || fromDemo) {
       pkg = "complimentary";
     }
@@ -145,6 +148,9 @@ export async function POST(request: Request) {
 
     if (fromDemo && entitledProducts.length === 0) {
       entitledProducts = [...DEMO_HUB_PRODUCT_IDS];
+    }
+    if (productGrant && !entitledProducts.includes(productId)) {
+      entitledProducts = [...entitledProducts, productId];
     }
 
     const token = signHandoffToken({
