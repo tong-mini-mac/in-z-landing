@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AuthLangToggle } from "@/components/AuthLangToggle";
 import { openCookieSettings } from "@/lib/cookie-consent";
@@ -24,15 +23,7 @@ export function SiteNav() {
     <header className="pf-header">
       <div className="pf-header-inner">
         <a className="pf-header-brand" href="/" aria-label="IN Z Home">
-          <Image
-            src="/logo-transparent.png"
-            alt="IN Z"
-            width={34}
-            height={34}
-            priority
-            unoptimized
-          />
-          <span>IN Z</span>
+          IN Z
         </a>
 
         <nav className="pf-header-nav" aria-label="Primary">
