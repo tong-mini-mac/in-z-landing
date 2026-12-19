@@ -93,14 +93,6 @@ export function AboutContent() {
           >
             LinkedIn ↗
           </a>
-          <a
-            className="pf-btn pf-btn-ghost"
-            href={PROFILE_LINKS.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub ↗
-          </a>
           <a className="pf-btn pf-btn-ghost" href="/contact">
             {isTh ? "ส่งข้อความติดต่อ" : "Contact"}
           </a>

@@ -26,7 +26,6 @@ export const PROFILE_LINKS = {
   name: "Vittaya Lertbuasin",
   email: "info@inz.lol",
   linkedin: "https://www.linkedin.com/in/vittaya-lertbuiasin-13b258149/",
-  github: "https://github.com/tong-mini-mac",
   website: "https://www.inz.lol",
 } as const;
 
@@ -58,13 +57,6 @@ export const PORTFOLIO_PRODUCTS: PortfolioProduct[] = [
     href: "https://erp-demo-production-9ab8.up.railway.app",
     supportsLangQuery: true,
     embeddable: true,
-    secondaryLink: {
-      label: {
-        th: "ดูซอร์สโค้ด GitHub",
-        en: "GitHub Repo",
-      },
-      href: "https://github.com/tong-mini-mac/ERP",
-    },
     stack: [
       "FastAPI",
       "Python",
@@ -279,7 +271,7 @@ export const PORTFOLIO_HOME_COPY: Record<
     sectionEyebrow: "LIVE PRODUCTS",
     sectionTitle: "3 Live Systems Ready to Test",
     sectionLead:
-      "Every system is live on Railway cloud — click in to test real workflows, inspect the architecture, or review the codebase.",
+      "Every system is live on Railway cloud — click in to test real workflows and inspect the architecture.",
     openLive: "Open Live System ↗",
     detailsGuide: "Architecture & Test Guide",
     productsPageEyebrow: "LIVE PRODUCTS · PORTFOLIO",

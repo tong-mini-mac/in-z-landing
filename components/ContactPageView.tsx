@@ -42,15 +42,6 @@ export function ContactPageView({ channel }: { channel: ContactChannel }) {
             <span className="pf-contact-label">LinkedIn</span>
             <strong>Vittaya Lertbuasin ↗</strong>
           </a>
-          <a
-            className="pf-contact-card"
-            href={PROFILE_LINKS.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span className="pf-contact-label">GitHub</span>
-            <strong>github.com/tong-mini-mac ↗</strong>
-          </a>
         </div>
 
         <ContactForm channel={channel} />
