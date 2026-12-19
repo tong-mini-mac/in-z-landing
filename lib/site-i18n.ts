@@ -230,7 +230,7 @@ export const SITE_COPY: Record<AuthLang, SiteCopy> = {
   th: {
     nav: {
       home: "หน้าแรก",
-      about: "เกี่ยวกับเรา",
+      about: "เกี่ยวกับผม",
       products: "ผลิตภัณฑ์",
       demo: "ทดลองใช้",
       contact: "ติดต่อ",
@@ -536,7 +536,7 @@ export const SITE_COPY: Record<AuthLang, SiteCopy> = {
   en: {
     nav: {
       home: "Home",
-      about: "About Us",
+      about: "About Me",
       products: "Products",
       demo: "Demo",
       contact: "Contact",
