@@ -369,8 +369,8 @@ export const SITE_COPY: Record<AuthLang, SiteCopy> = {
       eyebrow: "ติดต่อ",
       lead: "ฝากอีเมลและข้อความไว้ เราจะติดต่อกลับที่อีเมลที่คุณให้ไว้",
       channels: {
-        "customer-service": "ลูกค้าสัมพันธ์",
-        support: "ซัพพอร์ต",
+        "customer-service": "Vittaya Lertbuasin",
+        support: "Vittaya Lertbuasin",
       },
       sendingTo: "ส่งถึง",
       email: "อีเมลของคุณ",
@@ -678,8 +678,8 @@ export const SITE_COPY: Record<AuthLang, SiteCopy> = {
       eyebrow: "Contact",
       lead: "Leave your email and message. We'll get back to you at the address you provide.",
       channels: {
-        "customer-service": "Customer Service",
-        support: "Support",
+        "customer-service": "Vittaya Lertbuasin",
+        support: "Vittaya Lertbuasin",
       },
       sendingTo: "Sending to",
       email: "Your email",
