@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { NavAuth } from "@/components/NavAuth";
+import { AuthLangToggle } from "@/components/AuthLangToggle";
 import { openCookieSettings } from "@/lib/cookie-consent";
 import { PROFILE_LINKS } from "@/lib/portfolio-products";
 import { SITE_COPY } from "@/lib/site-i18n";
@@ -20,27 +21,52 @@ export function SiteNav() {
   ];
 
   return (
-    <>
-      <nav className="nav" aria-label="Primary">
-        {links.map((item) => {
-          const active =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname?.startsWith(item.href);
-          return (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={active ? "is-active" : undefined}
-            >
-              {item.label}
-            </a>
-          );
-        })}
-      </nav>
-      <NavAuth />
-    </>
+    <header className="pf-header">
+      <div className="pf-header-inner">
+        <a className="pf-header-brand" href="/" aria-label="IN Z Home">
+          <Image
+            src="/logo-transparent.png"
+            alt="IN Z"
+            width={34}
+            height={34}
+            priority
+            unoptimized
+          />
+          <span>IN Z</span>
+        </a>
+
+        <nav className="pf-header-nav" aria-label="Primary">
+          {links.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname?.startsWith(item.href);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={active ? "is-active" : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="pf-header-right">
+          <a
+            className="pf-header-ext"
+            href={PROFILE_LINKS.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+          <AuthLangToggle lang={lang} onChange={() => {}} />
+        </div>
+      </div>
+    </header>
   );
 }
 
@@ -73,40 +99,42 @@ export function SiteFooter() {
   const t = SITE_COPY[lang].footer;
 
   return (
-    <footer className="footer">
-      <div className="social" aria-label="Profile links">
-        <a
-          href={PROFILE_LINKS.linkedin}
-          aria-label="LinkedIn"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <LinkedInIcon />
-        </a>
-        <a
-          href={PROFILE_LINKS.github}
-          aria-label="GitHub"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <GitHubIcon />
-        </a>
-        <a href={`mailto:${PROFILE_LINKS.email}`} aria-label="Email">
-          <MailIcon />
-        </a>
-      </div>
+    <footer className="pf-footer">
+      <div className="pf-footer-inner">
+        <div className="pf-footer-social" aria-label="Profile links">
+          <a
+            href={PROFILE_LINKS.linkedin}
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <LinkedInIcon />
+          </a>
+          <a
+            href={PROFILE_LINKS.github}
+            aria-label="GitHub"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <GitHubIcon />
+          </a>
+          <a href={`mailto:${PROFILE_LINKS.email}`} aria-label="Email">
+            <MailIcon />
+          </a>
+        </div>
 
-      <div className="legal">
-        <span>© 2026 {PROFILE_LINKS.name}</span>
-        <a href="/terms">{t.terms}</a>
-        <a href="/privacy">{t.privacy}</a>
-        <button
-          type="button"
-          className="legal-button"
-          onClick={() => openCookieSettings()}
-        >
-          {t.cookies}
-        </button>
+        <div className="pf-footer-legal">
+          <span>© 2026 {PROFILE_LINKS.name}</span>
+          <a href="/terms">{t.terms}</a>
+          <a href="/privacy">{t.privacy}</a>
+          <button
+            type="button"
+            className="legal-button"
+            onClick={() => openCookieSettings()}
+          >
+            {t.cookies}
+          </button>
+        </div>
       </div>
     </footer>
   );

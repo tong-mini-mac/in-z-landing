@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   PORTFOLIO_HOME_COPY,
   PORTFOLIO_PRODUCTS,
@@ -16,19 +15,7 @@ export function HomeHero() {
   return (
     <div className="pf-home">
       <section className="pf-hero" aria-label="Profile overview">
-        <div className="pf-brand-row">
-          <Image
-            className="pf-logo"
-            src="/logo-transparent.png"
-            alt="IN Z"
-            width={120}
-            height={120}
-            priority
-            unoptimized
-          />
-          <p className="pf-eyebrow">{t.eyebrow}</p>
-        </div>
-
+        <p className="pf-eyebrow">{t.eyebrow}</p>
         <p className="pf-role">{t.role}</p>
         <h1 className="pf-headline">{t.headline}</h1>
         <p className="pf-sub">{t.sub}</p>
