@@ -24,7 +24,7 @@ export type PortfolioProduct = {
 
 export const PROFILE_LINKS = {
   name: "Vittaya Lertbuasin",
-  email: "info@inz.lol",
+  email: "l.vittaya@live.com",
   linkedin: "https://www.linkedin.com/in/vittaya-lertbuiasin-13b258149/",
   website: "https://www.inz.lol",
 } as const;

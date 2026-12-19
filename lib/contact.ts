@@ -1,20 +1,20 @@
-import { MAILBOX } from "@/lib/mail-addresses";
-
 export type ContactChannel = "customer-service" | "support";
+
+const DIRECT_CONTACT_EMAIL = "l.vittaya@live.com";
 
 export const CONTACT_CHANNELS: Record<
   ContactChannel,
   { label: string; to: string; subject: string }
 > = {
   "customer-service": {
-    label: "Customer Service",
-    to: MAILBOX.info,
-    subject: "Customer Service inquiry — inz.lol",
+    label: "Direct Contact",
+    to: DIRECT_CONTACT_EMAIL,
+    subject: "Portfolio inquiry — inz.lol",
   },
   support: {
-    label: "Support",
-    to: MAILBOX.help,
-    subject: "Support request — inz.lol",
+    label: "Direct Contact",
+    to: DIRECT_CONTACT_EMAIL,
+    subject: "Portfolio inquiry — inz.lol",
   },
 };
 
