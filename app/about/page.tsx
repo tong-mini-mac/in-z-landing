@@ -3,9 +3,9 @@ import { AboutContent } from "@/components/AboutContent";
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "About Me — Vittaya Lertbuasin | IN Z",
+  title: "About Me — Vittaya Lertbuasin | Supply Chain & AI Application Transformation",
   description:
-    "22 years in Operations, Supply Chain & Procurement — AWS & AI certifications, WES ECA Canadian Master's Equivalency, and production AI systems.",
+    "Supply Chain & Procurement Leader (22 years) capable of transforming operational bottlenecks into working AI applications — WES ECA Canadian Master's Equivalency & AWS/AI certifications.",
 };
 
 export default function AboutPage() {

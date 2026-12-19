@@ -16,9 +16,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Vittaya Lertbuasin — IN Z | Portfolio & Live Systems",
+  title: "Vittaya Lertbuasin — Supply Chain & AI Application Transformation | IN Z",
   description:
-    "Domain & AI Systems Architect — 22 years in Operations & Supply Chain, building production AI systems. Test live: Universal ERP, PRISM by SRAG, and Score Board Live.",
+    "Supply Chain & Procurement Leader (22 years) transforming real operational bottlenecks into working AI applications. Test live: Universal ERP, PRISM by SRAG, and Score Board Live.",
 };
 
 export const viewport: Viewport = {
