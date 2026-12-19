@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ProductsHubView } from "@/components/ProductsHubView";
 
 export const metadata: Metadata = {
-  title: "Products — IN Z",
+  title: "Products — Universal ERP, PRISM & Score Board Live | IN Z",
   description:
-    "IN Z products — White Label, License, and SaaS for SynthComm, QA LAB, Music Demo, Content Creator, NetR, Score Board Live, and PRISM.",
+    "Live interactive portfolio products — Universal ERP, PRISM by SRAG, and Score Board Live. Open access, ready to test.",
 };
 
 export default function ProductsPage() {

@@ -16,8 +16,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "IN Z — AI Transform and SaaS",
-  description: "IN Z — AI Transform and SaaS",
+  title: "Vittaya Lertbuasin — IN Z | Portfolio & Live Systems",
+  description:
+    "Domain & AI Systems Architect — 22 years in Operations & Supply Chain, building production AI systems. Test live: Universal ERP, PRISM by SRAG, and Score Board Live.",
 };
 
 export const viewport: Viewport = {
@@ -32,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="th">
       <body className={`${syne.variable} ${manrope.variable}`}>
         {children}
         <CookieConsent />

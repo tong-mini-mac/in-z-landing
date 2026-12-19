@@ -3,9 +3,9 @@ import { AboutContent } from "@/components/AboutContent";
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "About Us — IN Z",
+  title: "About — Vittaya Lertbuasin | IN Z",
   description:
-    "IN Z is an AI-powered platform that helps you restore balance to your life. One drop, infinite impact.",
+    "22 years in Operations, Supply Chain & Procurement — building production AI & full-stack systems.",
 };
 
 export default function AboutPage() {

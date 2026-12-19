@@ -89,7 +89,7 @@ export const PRODUCTS: ProductEntry[] = [
       th: "สกอร์บอร์ด overlay สำหรับสโมสร — OBS / Streamlabs / Larix",
       en: "Live scoreboard overlay for clubs — OBS / Streamlabs / Larix",
     },
-    href: "https://score-board-production-a501.up.railway.app",
+    href: "https://score-board-production-c6d18846.up.railway.app",
     available: true,
   },
   {

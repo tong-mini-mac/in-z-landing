@@ -10,7 +10,6 @@ export function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   if (
-    pathname.startsWith("/studio") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.includes(".")
@@ -18,9 +17,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const url = request.nextUrl.clone();
-  url.pathname = pathname === "/" ? "/studio" : `/studio${pathname}`;
-  return NextResponse.rewrite(url);
+  // Unify studio.inz.lol with the main portfolio at www.inz.lol.
+  const target = new URL(pathname === "/studio" ? "/" : pathname, "https://www.inz.lol");
+  return NextResponse.redirect(target, 308);
 }
 
 export const config = {
