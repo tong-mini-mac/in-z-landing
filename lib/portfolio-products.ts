@@ -3,7 +3,7 @@ import type { AuthLang } from "@/lib/auth-i18n";
 export type Localized = Record<AuthLang, string>;
 
 export type PortfolioProduct = {
-  id: "erp" | "prism" | "score-board";
+  id: "erp" | "prism" | "score-board" | "meal-recommend";
   number: string;
   name: string;
   category: Localized;
@@ -180,6 +180,54 @@ export const PORTFOLIO_PRODUCTS: PortfolioProduct[] = [
       ],
     },
   },
+  {
+    id: "meal-recommend",
+    number: "04",
+    name: "MealRecommend AI",
+    category: {
+      th: "HealthTech · GPS Clinical Nutrition AI",
+      en: "HealthTech · GPS Clinical Nutrition AI",
+    },
+    badge: {
+      th: "ใช้งานจริง · OCR ผลเลือด & GPS",
+      en: "Live App · Lab OCR & GPS",
+    },
+    tagline: {
+      th: "AI แนะนำร้านอาหารจริงใกล้พิกัด GPS และเมนูปลอดภัยตามผลตรวจเลือด/โรคประจำตัว พร้อมโหมดทำทานเอง ส่งต่อ GrabFood / LINE MAN / Maps",
+      en: "GPS nearby restaurant & health-safe menu advisor tailored to BP, HbA1c, labs & chronic conditions — with Cook at Home, GrabFood & Maps",
+    },
+    problem: {
+      th: "ผู้ที่มีโรคประจำตัว (เบาหวาน ความดันสูง ไขมัน โรคไต เก๊าท์ กรดไหลย้อน) มักไม่รู้ว่ามื้อนี้ควรทานร้านไหนและสั่งปรับสูตรอย่างไร ระบบนำค่าผลตรวจสุขภาพ (รองรับ OCR อ่านใบตรวจเลือดไทย/อังกฤษ) มาจับคู่กับร้านอาหารจริงรอบพิกัด GPS พร้อมสัญลักษณ์ช่องทาง GrabFood / LINE MAN / Dine-in และโหมดทำอาหารทานเองจากของในตู้เย็น",
+      en: "People managing diabetes, hypertension, dyslipidemia, CKD, gout, or GERD struggle to pick safe everyday meals. MealRecommend AI combines lab values (with Thai/English OCR) with live GPS restaurant discovery, honest GrabFood/LINE MAN/Dine-in badges, copyable order-adjustment notes, and a Cook at Home fridge-recipe fallback.",
+    },
+    architecture: {
+      th: "FastAPI + React/Vite + PostgreSQL · Tesseract OCR (TH+EN) อ่านใบผลตรวจสุขภาพ · Google Places / OpenStreetMap GPS + แผนที่ Leaflet แยกสีตามความปลอดภัย · Crowd-Verified Platform Status + Mobile QR Code + บันทึกมื้อและงบโซเดียม/น้ำตาลรายวัน",
+      en: "FastAPI + React/Vite + PostgreSQL · Tesseract OCR (TH+EN) lab slip extraction · Google Places / OpenStreetMap GPS + color-coded Leaflet map · Crowd-verified Grab/LINE MAN/Dine-in status + Mobile QR + daily sodium/sugar budget tracker",
+    },
+    href: "https://meal-recommend-production.up.railway.app",
+    supportsLangQuery: false,
+    embeddable: true,
+    stack: [
+      "FastAPI & PostgreSQL",
+      "React + Leaflet Map",
+      "Tesseract OCR (TH/EN)",
+      "Clinical Nutrition Engine",
+      "GPS + Grab/Maps",
+      "PDPA Compliant",
+    ],
+    trySteps: {
+      th: [
+        "กรอกอีเมล (พร้อมยินยอม PDPA) และใส่ข้อมูลโรคประจำตัว/ผลเลือด (หรืออัปโหลดใบตรวจเลือด OCR)",
+        "เปิดแท็บ '2. ร้านใกล้ตัว' กดใช้ GPS หรือเลือกย่าน (เช่น สีลม/อารีย์) เพื่อดูแผนที่ร้านและเมนูปลอดภัย + ปุ่มคัดลอก Note สั่ง Grab",
+        "ลองกด 'ทำอาหารทานเองที่บ้าน' พิมพ์ของในตู้เย็น หรือกด 'QR มือถือ' เพื่อสแกนเปิด Grab / Google Maps บนมือถือ",
+      ],
+      en: [
+        "Sign in with email (PDPA & medical disclaimer) and enter conditions/labs or upload a lab report via OCR",
+        "Open '2. Nearby Radar', use live GPS or pick an area to inspect color-coded map pins, safe dishes & copyable Grab order notes",
+        "Try '3. Cook at Home' with fridge ingredients or click 'Phone QR' to scan GrabFood / Google Maps onto mobile",
+      ],
+    },
+  },
 ];
 
 export function productLaunchUrl(product: PortfolioProduct, lang: AuthLang): string {
@@ -225,19 +273,19 @@ export const PORTFOLIO_HOME_COPY: Record<
     eyebrow: "SUPPLY CHAIN & PROCUREMENT · AI TRANSFORMATION",
     role: "Vittaya Lertbuasin · ผู้เชี่ยวชาญ Supply Chain ที่แปลงกระบวนการทำงานสู่ AI Application",
     headline: "22 ปีในงาน Supply Chain และจัดซื้อจัดจ้าง — แปลงปัญหาหน้างานจริงสู่ AI Application",
-    sub: "ประสบการณ์บริหารพอร์ตจัดซื้อกว่า USD 1.5M+/ปี โลจิสติกส์ข้ามแดน และยกระดับ OTD สู่ 95% พร้อมทักษะการแปลงคอขวดหน้างานให้เป็นแอปพลิเคชัน AI & ERP ที่ใช้งานได้จริง — กดลองใช้งานทั้ง 3 ระบบได้ทันทีโดยไม่ต้องสมัครสมาชิก",
+    sub: "ประสบการณ์บริหารพอร์ตจัดซื้อกว่า USD 1.5M+/ปี โลจิสติกส์ข้ามแดน และยกระดับ OTD สู่ 95% พร้อมทักษะการแปลงคอขวดหน้างานให้เป็นแอปพลิเคชัน AI & ERP ที่ใช้งานได้จริง — กดลองใช้งานทั้ง 4 ระบบได้ทันที",
     stat1Num: "22 ปี",
     stat1Label: "Supply Chain & จัดซื้อจัดจ้าง",
     stat2Num: "USD 1.5M+",
     stat2Label: "พอร์ตจัดซื้อ/ปี · ลดต้นทุน 12–15%",
     stat3Num: "Ops → AI",
-    stat3Label: "3 แอปพลิเคชันจริงพร้อมทดสอบ",
-    ctaProducts: "ทดลองเล่นทั้ง 3 แอปพลิเคชัน",
+    stat3Label: "4 แอปพลิเคชันจริงพร้อมทดสอบ",
+    ctaProducts: "ทดลองเล่นทั้ง 4 แอปพลิเคชัน",
     ctaAbout: "เกี่ยวกับผม & ใบรับรอง",
     ctaLinkedin: "LinkedIn",
     ctaContact: "ติดต่อโดยตรง",
     sectionEyebrow: "SUPPLY CHAIN TO AI APPLICATIONS",
-    sectionTitle: "3 แอปพลิเคชันจริงที่แปลงจากโจทย์หน้างาน",
+    sectionTitle: "4 แอปพลิเคชันจริงที่แปลงจากโจทย์หน้างาน",
     sectionLead:
       "พิสูจน์การทำงานจริงจากการนำความเข้าใจ Supply Chain และกระบวนการองค์กร มาออกแบบและ Transform เป็นระบบ ERP, AI Search และ Real-Time Web App ที่เปิดคลิกทดสอบได้ทันที",
     openLive: "เปิดใช้งานระบบจริง ↗",
@@ -257,19 +305,19 @@ export const PORTFOLIO_HOME_COPY: Record<
     eyebrow: "SUPPLY CHAIN LEADER · AI APPLICATION TRANSFORMATION",
     role: "Vittaya Lertbuasin · Supply Chain & Procurement Specialist → AI Applications",
     headline: "22 years leading Supply Chain & Procurement — transforming operations into AI applications.",
-    sub: "From managing USD 1.5M+ annual procurement portfolios, 95% supplier OTD, and cross-border logistics to turning real operational bottlenecks into working AI & ERP applications. Test all 3 live apps below with zero signup.",
+    sub: "From managing USD 1.5M+ annual procurement portfolios, 95% supplier OTD, and cross-border logistics to turning real operational bottlenecks into working AI & ERP applications. Test all 4 live apps below.",
     stat1Num: "22 yrs",
     stat1Label: "Supply Chain & Procurement",
     stat2Num: "USD 1.5M+",
     stat2Label: "Annual Spend · 12–15% Saved",
     stat3Num: "Ops → AI",
-    stat3Label: "3 Live AI & Workflow Apps",
-    ctaProducts: "Test 3 Live Applications",
+    stat3Label: "4 Live AI & Workflow Apps",
+    ctaProducts: "Test 4 Live Applications",
     ctaAbout: "About Me & Credentials",
     ctaLinkedin: "LinkedIn",
     ctaContact: "Direct Contact",
     sectionEyebrow: "OPERATIONS TRANSFORMED INTO LIVE APPS",
-    sectionTitle: "3 Live Applications Built from Real Workflows",
+    sectionTitle: "4 Live Applications Built from Real Workflows",
     sectionLead:
       "Demonstrating how 22 years of hands-on Supply Chain & Procurement discipline translates directly into deployed ERP, deterministic AI, and real-time web applications.",
     openLive: "Open Live App ↗",
