@@ -3,7 +3,7 @@ import type { AuthLang } from "@/lib/auth-i18n";
 export type Localized = Record<AuthLang, string>;
 
 export type PortfolioProduct = {
-  id: "erp" | "prism" | "score-board" | "meal-recommend";
+  id: "erp" | "prism" | "score-board" | "meal-recommend" | "home-design";
   number: string;
   name: string;
   category: Localized;
@@ -228,6 +228,54 @@ export const PORTFOLIO_PRODUCTS: PortfolioProduct[] = [
       ],
     },
   },
+  {
+    id: "home-design",
+    number: "05",
+    name: "BaanEng CAD AI",
+    category: {
+      th: "Arch & Structural CAD · AutoCAD DXF",
+      en: "Arch & Structural CAD · AutoCAD DXF",
+    },
+    badge: {
+      th: "ใช้งานจริง · คำนวณโครงสร้าง & Export .dxf",
+      en: "Live CAD · Structural, MEP & .dxf",
+    },
+    tagline: {
+      th: "ออกแบบบ้านตามหลักวิศวกรรมและสถาปัตยกรรม (โฉนด OCR, ทิศแดด-ลม-น้ำท่วม, เสาเข็ม, โครงสร้าง, ไฟฟ้า) แก้ไขแบบสดและ Export ไฟล์ AutoCAD (.dxf)",
+      en: "Engineering & architectural home designer (Chanote OCR, sun/monsoon/flood, piles, structure, electrical) with live CAD editor & AutoCAD (.dxf) export",
+    },
+    problem: {
+      th: "เจ้าของบ้านและผู้รับเหมามักเริ่มวางแผนบ้านโดยไม่มีแบบโครงสร้างเบื้องต้นที่สอดคล้องกับขนาดที่ดิน กฎหมายระยะร่น สภาพดิน น้ำท่วม และงบประมาณ ระบบนี้ช่วยวิเคราะห์ครบตั้งแต่โฉนด ทิศลมมรสุม เสาเข็ม-เสา-คาน-หลังคา ระบบไฟฟ้าที่ไม่ตัดโครงสร้าง และส่งออกไฟล์ AutoCAD (.dxf) แยกเลเยอร์มาตรฐานพร้อม BOQ",
+      en: "Homeowners and builders often plan homes without preliminary engineering aligned to lot setbacks, soil, flood levels, and budget. BaanEng CAD AI unifies Chanote OCR, monsoon/flood elevation, EIT column/beam/pile sizing, structural-aligned electrical layout, live blueprint editing, and multi-layer AutoCAD (.dxf) + BOQ export.",
+    },
+    architecture: {
+      th: "FastAPI + React/Vite + PostgreSQL · Tesseract OCR (TH+EN) อ่านโฉนด · กฎกระทรวงฯ 55 (ระยะร่น/OSR) · คำนวณโหลดเสา-คาน-เสาเข็ม-หลังคา (EIT) + ตารางโหลดตู้ไฟ MDB · Interactive Blueprint Editor · ezdxf ส่งออก AutoCAD R2010+ (.dxf) สเกล 1:1",
+      en: "FastAPI + React/Vite + PostgreSQL · Bilingual Chanote OCR · Thai Building Code Reg. 55 setbacks/OSR · EIT tributary column/pile/beam/roof sizing + MDB Panel Load Schedule · Interactive SVG CAD Editor · ezdxf R2010+ 1:1 metric AutoCAD (.dxf) exporter",
+    },
+    href: "https://home-design-ai-production.up.railway.app",
+    supportsLangQuery: false,
+    embeddable: true,
+    stack: [
+      "FastAPI & PostgreSQL",
+      "AutoCAD DXF (ezdxf)",
+      "EIT Structural Engine",
+      "MEP Electrical Plan",
+      "Chanote OCR (TH/EN)",
+      "Interactive CAD UI",
+    ],
+    trySteps: {
+      th: [
+        "อัปโหลดโฉนด (OCR) หรือกรอกขนาดที่ดิน หมุนเข็มทิศทิศเหนือ และเลือกสภาพอากาศ (เช่น น้ำท่วมทุกปี / ลมมรสุมตะวันออก)",
+        "เลือกสไตล์บ้าน จำนวนชั้น พื้นที่ใช้สอย งบประมาณ และจำนวนห้อง จากนั้นกด 'คำนวณวิศวกรรม & สร้างแบบ CAD'",
+        "สลับดูและแก้ไขแบบทั้ง 4 มุมมอง (สถาปัตย์ / เสาเข็ม-โครงสร้าง / รูปตัดน้ำท่วม / ไฟฟ้า) แล้วกด 'ดาวน์โหลด AutoCAD (.dxf)' และ BOQ",
+      ],
+      en: [
+        "Upload a land survey (OCR) or enter lot dimensions, rotate True North, and set flood/monsoon/soil conditions",
+        "Select architectural style, stories, usable area, budget & room counts, then click 'Run Engineering & Generate CAD'",
+        "Inspect & edit all 4 CAD layers (Arch / Piles & Structure / Roof & Flood Section / Electrical), then export AutoCAD (.dxf) & BOQ",
+      ],
+    },
+  },
 ];
 
 export function productLaunchUrl(product: PortfolioProduct, lang: AuthLang): string {
@@ -273,19 +321,19 @@ export const PORTFOLIO_HOME_COPY: Record<
     eyebrow: "SUPPLY CHAIN & PROCUREMENT · AI TRANSFORMATION",
     role: "Vittaya Lertbuasin · ผู้เชี่ยวชาญ Supply Chain ที่แปลงกระบวนการทำงานสู่ AI Application",
     headline: "22 ปีในงาน Supply Chain และจัดซื้อจัดจ้าง — แปลงปัญหาหน้างานจริงสู่ AI Application",
-    sub: "ประสบการณ์บริหารพอร์ตจัดซื้อกว่า USD 1.5M+/ปี โลจิสติกส์ข้ามแดน และยกระดับ OTD สู่ 95% พร้อมทักษะการแปลงคอขวดหน้างานให้เป็นแอปพลิเคชัน AI & ERP ที่ใช้งานได้จริง — กดลองใช้งานทั้ง 4 ระบบได้ทันที",
+    sub: "ประสบการณ์บริหารพอร์ตจัดซื้อกว่า USD 1.5M+/ปี โลจิสติกส์ข้ามแดน และยกระดับ OTD สู่ 95% พร้อมทักษะการแปลงคอขวดหน้างานให้เป็นแอปพลิเคชัน AI & ERP ที่ใช้งานได้จริง — กดลองใช้งานทั้ง 5 ระบบได้ทันที",
     stat1Num: "22 ปี",
     stat1Label: "Supply Chain & จัดซื้อจัดจ้าง",
     stat2Num: "USD 1.5M+",
     stat2Label: "พอร์ตจัดซื้อ/ปี · ลดต้นทุน 12–15%",
     stat3Num: "Ops → AI",
-    stat3Label: "4 แอปพลิเคชันจริงพร้อมทดสอบ",
-    ctaProducts: "ทดลองเล่นทั้ง 4 แอปพลิเคชัน",
+    stat3Label: "5 แอปพลิเคชันจริงพร้อมทดสอบ",
+    ctaProducts: "ทดลองเล่นทั้ง 5 แอปพลิเคชัน",
     ctaAbout: "เกี่ยวกับผม & ใบรับรอง",
     ctaLinkedin: "LinkedIn",
     ctaContact: "ติดต่อโดยตรง",
     sectionEyebrow: "SUPPLY CHAIN TO AI APPLICATIONS",
-    sectionTitle: "4 แอปพลิเคชันจริงที่แปลงจากโจทย์หน้างาน",
+    sectionTitle: "5 แอปพลิเคชันจริงที่แปลงจากโจทย์หน้างาน",
     sectionLead:
       "พิสูจน์การทำงานจริงจากการนำความเข้าใจ Supply Chain และกระบวนการองค์กร มาออกแบบและ Transform เป็นระบบ ERP, AI Search และ Real-Time Web App ที่เปิดคลิกทดสอบได้ทันที",
     openLive: "เปิดใช้งานระบบจริง ↗",
@@ -305,19 +353,19 @@ export const PORTFOLIO_HOME_COPY: Record<
     eyebrow: "SUPPLY CHAIN LEADER · AI APPLICATION TRANSFORMATION",
     role: "Vittaya Lertbuasin · Supply Chain & Procurement Specialist → AI Applications",
     headline: "22 years leading Supply Chain & Procurement — transforming operations into AI applications.",
-    sub: "From managing USD 1.5M+ annual procurement portfolios, 95% supplier OTD, and cross-border logistics to turning real operational bottlenecks into working AI & ERP applications. Test all 4 live apps below.",
+    sub: "From managing USD 1.5M+ annual procurement portfolios, 95% supplier OTD, and cross-border logistics to turning real operational bottlenecks into working AI & ERP applications. Test all 5 live apps below.",
     stat1Num: "22 yrs",
     stat1Label: "Supply Chain & Procurement",
     stat2Num: "USD 1.5M+",
     stat2Label: "Annual Spend · 12–15% Saved",
     stat3Num: "Ops → AI",
-    stat3Label: "4 Live AI & Workflow Apps",
-    ctaProducts: "Test 4 Live Applications",
+    stat3Label: "5 Live AI & Workflow Apps",
+    ctaProducts: "Test 5 Live Applications",
     ctaAbout: "About Me & Credentials",
     ctaLinkedin: "LinkedIn",
     ctaContact: "Direct Contact",
     sectionEyebrow: "OPERATIONS TRANSFORMED INTO LIVE APPS",
-    sectionTitle: "4 Live Applications Built from Real Workflows",
+    sectionTitle: "5 Live Applications Built from Real Workflows",
     sectionLead:
       "Demonstrating how 22 years of hands-on Supply Chain & Procurement discipline translates directly into deployed ERP, deterministic AI, and real-time web applications.",
     openLive: "Open Live App ↗",
