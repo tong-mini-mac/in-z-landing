@@ -9,12 +9,20 @@ export function normalizeAuthLang(value: string | null | undefined): AuthLang {
 
 export function getStoredAuthLang(): AuthLang {
   if (typeof window === "undefined") return "th";
-  return normalizeAuthLang(localStorage.getItem(AUTH_LANG_KEY));
+  try {
+    return normalizeAuthLang(localStorage.getItem(AUTH_LANG_KEY));
+  } catch {
+    return "th";
+  }
 }
 
 export function setStoredAuthLang(lang: AuthLang): void {
   if (typeof window === "undefined") return;
-  localStorage.setItem(AUTH_LANG_KEY, lang);
+  try {
+    localStorage.setItem(AUTH_LANG_KEY, lang);
+  } catch {
+    // ignore storage restriction in private/iframe mode
+  }
   window.dispatchEvent(
     new CustomEvent(AUTH_LANG_CHANGE_EVENT, { detail: { lang } }),
   );
