@@ -56,7 +56,7 @@ export function ProductsHubView() {
               className="pf-preview-frame"
               src={productLaunchUrl(preview, lang)}
               title={`${preview.name} Live Demo`}
-              allow="clipboard-write"
+              allow="clipboard-write; geolocation"
             />
           </section>
         ) : null}
